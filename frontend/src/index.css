@@ -1,0 +1,143 @@
+
+@import "tailwindcss";
+
+/* Animasi Halus untuk Semua Eleman */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+:root {
+  --bg-color: #fcfcfd;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: black;
+  color: #1e293b;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Kunci Efek Glass Aceternity */
+.glass-container {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04);
+}
+
+/* Menimpa desain DatePicker bawaan agar lebar menyesuaikan wadah */
+.custom-calendar-wrapper .react-datepicker {
+  width: 100%;
+  border: none;
+}
+.custom-calendar-wrapper .react-datepicker__month-container {
+  width: 100%;
+}
+.custom-calendar-wrapper .react-datepicker__day--disabled {
+  color: #ef4444; /* red-500 */
+  text-decoration: line-through;
+}
+
+/* === ANIMASI GRADIEN & 3D RINGAN (GPU-ACCELERATED) === */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translate3d(0, 0px, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+@keyframes floatReverse {
+  0%, 100% { transform: translate3d(0, 0px, 0); }
+  50% { transform: translate3d(0, 10px, 0); }
+}
+
+@keyframes spinVerySlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
+}
+
+.animate-gradient-gold {
+  background-size: 220% 220%;
+  animation: gradientShift 9s ease infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-spin-slow {
+  animation: spinVerySlow 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  animation: shimmerSweep 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Pola titik halus agar background tidak polos */
+.bg-gold-dots {
+  background-image: radial-gradient(rgba(197, 155, 78, 0.22) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Utilitas 3D Perspective */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
