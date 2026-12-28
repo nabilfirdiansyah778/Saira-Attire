@@ -47,7 +47,7 @@ const formatTanggalTampil = (val) => {
   return format(d, 'dd MMM yyyy');
 };
 
-const ADMIN_PIN = 'adminsaira';
+const ADMIN_PIN = 'adminSA';
 
 export default function Dashboard() {
   const [isLogin, setIsLogin] = useState(false);
@@ -193,7 +193,7 @@ export default function Dashboard() {
   };
 
   const handleLogin = () => {
-    if (pin === adminSA) {
+    if (pin === ADMIN_PIN) {
       setIsLogin(true);
       setPinError('');
     } else {
