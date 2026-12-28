@@ -193,7 +193,7 @@ export default function Dashboard() {
   };
 
   const handleLogin = () => {
-    if (pin === ADMIN_PIN) {
+    if (pin === adminSA) {
       setIsLogin(true);
       setPinError('');
     } else {
