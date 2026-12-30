@@ -20,6 +20,7 @@ import {
   Sparkles,
   Clock,
   X,
+  FileText,
 } from 'lucide-react';
 import {
   kebayaData,
@@ -28,6 +29,7 @@ import {
   WEB_APP_URL,
   isApiConfigured,
 } from '../data/products';
+import InvoiceModal from '../components/InvoiceModal';
 
 const parseLocalDate = (dateStr) => {
   if (!dateStr) return null;
@@ -74,6 +76,7 @@ export default function Dashboard() {
 
   const [searchClient, setSearchClient] = useState('');
   const [viewHistory, setViewHistory] = useState(false);
+  const [invoiceBooking, setInvoiceBooking] = useState(null);
 
   useEffect(() => {
     if (isLogin) fetchData();
@@ -376,6 +379,14 @@ export default function Dashboard() {
             </button>
           </div>
         </div>
+      )}
+
+      {/* MODAL INVOICE PDF A4 */}
+      {invoiceBooking && (
+        <InvoiceModal
+          booking={invoiceBooking}
+          onClose={() => setInvoiceBooking(null)}
+        />
       )}
 
       {/* TABS UTAMA */}
@@ -734,6 +745,16 @@ export default function Dashboard() {
                       {item.note && item.note !== '-' && (
                         <p className="text-xs text-[#6B5B4B] mt-1">Catatan: {item.note}</p>
                       )}
+                    </div>
+
+                    <div className="shrink-0 flex items-center justify-end">
+                      <button
+                        type="button"
+                        onClick={() => setInvoiceBooking(item)}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#231B13] hover:bg-[#A47D36] text-[#DFC38A] hover:text-white transition shadow-sm"
+                      >
+                        <FileText size={14} /> Buat Invoice
+                      </button>
                     </div>
                   </div>
                 ))}
